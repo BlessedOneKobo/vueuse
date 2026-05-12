@@ -150,6 +150,19 @@ describe('useIdle', () => {
     expect(idle.value).toBe(true)
   })
 
+  it('should update timeout with update method', () => {
+    const oldTimeout = 1000
+    const { idle, update } = useIdle(oldTimeout)
+    vi.advanceTimersByTime(oldTimeout)
+
+    const newTimeout = 2000
+    update(newTimeout)
+    expect(idle.value).toBe(false)
+
+    vi.advanceTimersByTime(newTimeout)
+    expect(idle.value).toBe(true)
+  })
+
   it('should set isPending to true when started', () => {
     const { isPending, stop, start } = useIdle(1000)
 

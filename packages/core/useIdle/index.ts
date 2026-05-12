@@ -35,6 +35,7 @@ export interface UseIdleReturn extends Stoppable {
   idle: ShallowRef<boolean>
   lastActive: ShallowRef<number>
   reset: () => void
+  update: (newTimeout: number) => void
 }
 
 /**
@@ -60,11 +61,17 @@ export function useIdle(
   const isPending = shallowRef(false)
 
   let timer: TimerHandle
+  let _internalTimeout = timeout
 
   const reset = () => {
     idle.value = false
     clearTimeout(timer)
-    timer = setTimeout(() => idle.value = true, timeout)
+    timer = setTimeout(() => idle.value = true, _internalTimeout)
+  }
+
+  const update = (newTimeout: number) => {
+    _internalTimeout = newTimeout
+    reset()
   }
 
   const onEvent = createFilterWrapper(
@@ -116,6 +123,7 @@ export function useIdle(
     idle,
     lastActive,
     reset,
+    update,
     stop,
     start,
     isPending: shallowReadonly(isPending),

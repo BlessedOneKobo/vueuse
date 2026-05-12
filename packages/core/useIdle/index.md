@@ -35,6 +35,20 @@ watch(idle, (idleValue) => {
 })
 ```
 
+Programatically updating:
+
+```ts
+import { useIdle } from '@vueuse/core'
+import { watch } from 'vue'
+
+const { idle, update } = useIdle(5 * 60 * 1000) // 5 min
+
+function onChangeAutolockTimeout(timeout: number) {
+  update(timeout)
+  console.log(`Successfully changed autolock timeout to ${timeout / 60_1000} min`)
+}
+```
+
 ## Component Usage
 
 ```vue
